@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL (MODO FOSFORESCENTE NEGRO)
+   ========================================================================== */
+:root {
+  /* Fondo base y superficies */
+  --bg-main: #000000;           /* Negro absoluto */
+  --bg-surface: #0a0a0a;        /* Negro muy oscuro para tarjetas */
+  --bg-header: #111111;         /* Gris casi negro para cabeceras */
+  
+  /* Color principal de acento y texto general */
+  --accent: #00ff41;            /* Verde Matrix fosforescente */
+  --text-main: #00ff41;         /* Todo el texto principal brilla */
+  --text-muted: #008f11;        /* Verde oscuro para texto secundario */
+  
+  /* Bordes y Sombras de "Néon" */
+  --border-color: #00ff41;      /* Bordes verdes fosforescentes */
+  --shadow: 0 0 10px rgba(0, 255, 65, 0.2); /* Brillo suave en bordes */
+  --radius: 4px;                /* Radio más angular para un look retro */
+  
+  /* Colores de Tokens Fosforescentes (Neon High Contrast) */
+  --tk-num: #00eaff;            /* Cian fosforescente */
+  --tk-op: #ff0055;             /* Rosa/Magenta fosforescente */
+  --tk-id: #bcff00;             /* Lima fosforescente */
+  --tk-res: #ae00ff;            /* Violeta fosforescente */
+}
+
+* { 
+  box-sizing: border-box; 
+  /* Aplicar un brillo muy suave a todos los elementos para un look "CRT" */
+  text-shadow: 0 0 1px rgba(0, 255, 65, 0.3);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   2. COMPONENTES DE DISEÑO (TOPBAR & FOOTER)
+   ========================================================================== */
+.topbar {
+  background: var(--bg-surface);
+  padding: 1.5rem 2rem;
+  border-bottom: 2px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 255, 65, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--bg-main);       /* El título es el único "apagado" */
+  background-color: var(--accent); /* Resaltado en verde brillante */
+  display: inline-block;
+  padding: 2px 8px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.subtitle { 
+  margin: 0.3rem 0 0; 
+  color: var(--text-muted); 
+  font-size: 0.95rem; 
+  font-family: 'Fira Code', monospace; /* Look terminal */
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-family: 'Fira Code', monospace;
+  border-top: 2px solid var(--border-color);
+  margin-top: auto;
+  background: var(--bg-surface);
+}
+
+/* ==========================================================================
+   3. ESTRUCTURA DE LA REJILLA (GRID CONTENEDOR)
+   ========================================================================== */
+.container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 20px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 20px;
+}
+
+/* Tarjetas con look de terminal/consola */
+.card {
+  background: var(--bg-surface);
+  border-radius: var(--radius);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  padding: 12px 16px;
+  background: var(--bg-header);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border-color);
+  font-family: 'Fira Code', monospace;
+}
+
+/* ==========================================================================
+   4. EDITOR DE CÓDIGO FUENTE
+   ========================================================================== */
+textarea#source {
+  width: 100%;
+  height: 320px;
+  padding: 20px;
+  border: none;
+  font-family: 'Fira Code', monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  color: var(--accent);       /* Texto que escribes brilla */
+  background: #050505;        /* Ligeramente más claro que el negro absoluto */
+}
+
+textarea#source::selection {
+  background: var(--accent);  /* Resaltado de selección en verde */
+  color: var(--bg-main);
+}
+
+.controls {
+  padding: 12px 16px;
+  background: var(--bg-header);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--border-color);
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: 'Fira Code', monospace;
+  cursor: pointer;
+  border: 2px solid var(--border-color);
+  background: var(--bg-main);
+  color: var(--accent);
+  text-transform: uppercase;
+  transition: all 0.15s ease-in-out;
+}
+
+/* Botón Normal: Hover efecto negativo */
+.btn:hover { 
+  background: var(--accent); 
+  color: var(--bg-main);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+/* Botón Principal (Neon): Brillo extra */
+.btn.neon {
+  background: var(--bg-main);
+  border-color: var(--accent);
+  color: var(--accent);
+  text-shadow: 0 0 5px var(--accent);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+}
+
+.btn.neon:hover { 
+  background: var(--accent); 
+  color: var(--bg-main);
+  text-shadow: none;
+  box-shadow: 0 0 25px rgba(0, 255, 65, 0.6);
+}
+
+/* ==========================================================================
+   5. COMPONENTE DE TOKENS (TABLA Y ETIQUETAS BRRILLANTES)
+   ========================================================================== */
+.tokens {
+  max-height: 386px;
+  overflow-y: auto;
+  background: #050505;
+}
+
+/* Scrollbar de terminal */
+.tokens::-webkit-scrollbar { width: 8px; }
+.tokens::-webkit-scrollbar-track { background: var(--bg-main); }
+.tokens::-webkit-scrollbar-thumb { background: var(--text-muted); }
+
+.tokens table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tokens th {
+  background: var(--bg-header);
+  padding: 12px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  border-bottom: 2px solid var(--border-color);
+  text-transform: uppercase;
+  font-family: 'Fira Code', monospace;
+}
+
+.token-row td {
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #1a1a1a; /* Borde muy sutil entre filas */
+  vertical-align: middle;
+}
+
+/* Chips o etiquetas individuales de Tokens - ALTO CONTRASTE */
+.tokens .token {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff; /* Texto blanco para máxima legibilidad contra el fondo brillante */
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5); /* Sombra para el texto blanco */
+}
+
+/* Modificadores basados en las variables de tipos de tokens FOSFORESCENTES */
+.token.number     { background-color: var(--tk-num); box-shadow: 0 0 8px var(--tk-num); }
+.token.operator   { background-color: var(--tk-op); box-shadow: 0 0 8px var(--tk-op); }
+.token.identifier { background-color: var(--tk-id); box-shadow: 0 0 8px var(--tk-id); }
+.token.reserved   { background-color: var(--tk-res); box-shadow: 0 0 8px var(--tk-res); }
+
+/* ==========================================================================
+   6. ÁREA DEL ÁRBOL DE SINTAXIS ABSTRACTA (AST)
+   ========================================================================== */
+.ast-area { 
+  grid-column: 1 / 3; 
+}
+
+/* Vista de Código del AST (JSON / Texto) */
+.ast-text {
+  background: #000000;         /* Negro absoluto */
+  color: var(--text-muted);    /* Verde oscuro por defecto */
+  font-family: 'Fira Code', monospace;
+  font-size: 15px;
+  padding: 20px;
+  margin: 0;
+  overflow-x: auto;
+  line-height: 1.5;
+  max-height: 500px;
+  border-top: none;            /* Ya tiene borde la tarjeta */
+}
+
+/* Vista Gráfica del AST (SVG / Canvas) */
+.ast-svg {
+  background: #050505;         /* Ligeramente más claro para ver las líneas oscuras si las hubiera */
+  min-height: 450px;
+  padding: 20px;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Estilos para nodos SVG dinámicos - Look de circuito */
+.ast-node circle {
+  fill: var(--bg-main);        /* Fondo negro del nodo */
+  stroke: var(--accent);       /* Borde verde fosforescente */
+  stroke-width: 2px;
+}
+
+.ast-node text {
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--accent);         /* Texto verde brillante */
+}
+
+.ast-link {
+  fill: none;
+  stroke: var(--text-muted);   /* Líneas de conexión verde oscuro */
+  stroke-width: 1.5px;
+}
+
+/* ==========================================================================
+   7. DISEÑO RESPONSIVO (MEDIA QUERIES)
+   ================================================================センター */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  
+  .ast-area { 
+    grid-column: 1 / 2; 
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 1rem;
+  }
+  
+  .topbar h1 { font-size: 1.4rem; }
+
+  .container {
+    padding: 0 10px;
+    margin: 10px auto;
+  }
+  
+  .controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

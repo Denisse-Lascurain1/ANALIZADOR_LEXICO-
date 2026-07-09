@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analizador Léxico y Sintáctico</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Analizador Léxico y Sintáctico</h1>
+      <p class="subtitle">Mini compilador educativo — HTML/CSS/JS</p>
+    </header>
+
+    <main class="container">
+      <section class="editor-card card">
+        <div class="card-header">Editor de código</div>
+        <textarea id="source" spellcheck="false" placeholder="Escribe expresiones aquí...">a + b * c
+(a + b) * c
+x / (y + 2) - 5
+
+</textarea>
+        <div class="controls">
+          <button id="analyze" class="btn neon">Analizar</button>
+          <button id="clear" class="btn">Limpiar</button>
+          <button id="exportTokens" class="btn">Exportar Tokens</button>
+        </div>
+      </section>
+
+      <section class="panels">
+        <div class="panel card">
+          <div class="card-header">Tokens</div>
+          <div id="tokens" class="panel-body tokens"></div>
+        </div>
+      </section>
+
+      <section class="ast-area card">
+        <div class="card-header">Árbol Sintáctico (Texto)</div>
+        <pre id="astText" class="panel-body ast-text"></pre>
+        
+        <div class="card-header">Árbol Sintáctico (Visual)</div>
+        <div id="astSVG" class="panel-body ast-svg"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Proyecto ISC • Analizador Léxico y Sintáctico</div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
